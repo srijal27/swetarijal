@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Name — PhD Candidate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+
+  :root{
+    --paper:#FAF9F6;
+    --paper-alt:#F1EEE6;
+    --ink:#1C1D21;
+    --ink-soft:#4A4C53;
+    --indigo:#24304A;
+    --burgundy:#7A2E2E;
+    --sage:#5C6F5C;
+    --rule:#D8D4CB;
+    --font-display:'Newsreader', serif;
+    --font-body:'Source Serif 4', serif;
+    --font-mono:'IBM Plex Mono', monospace;
+    --measure: 68ch;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--font-body);
+    font-size:17px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{color:inherit;}
+
+  ::selection{background:var(--indigo); color:var(--paper);}
+
+  /* ---------- Masthead ---------- */
+
+  .masthead{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:var(--paper);
+    border-bottom:1px solid var(--rule);
+  }
+
+  .masthead-inner{
+    max-width:980px;
+    margin:0 auto;
+    padding:16px 28px;
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:24px;
+    flex-wrap:wrap;
+  }
+
+  .mast-name{
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:1.05rem;
+    letter-spacing:0.01em;
+    text-decoration:none;
+    white-space:nowrap;
+  }
+
+  nav.toc{
+    display:flex;
+    gap:22px;
+    flex-wrap:wrap;
+  }
+
+  nav.toc a{
+    font-family:var(--font-mono);
+    font-size:0.72rem;
+    letter-spacing:0.04em;
+    text-decoration:none;
+    color:var(--ink-soft);
+    text-transform:uppercase;
+    padding-bottom:2px;
+    border-bottom:1px solid transparent;
+    transition:color .15s ease, border-color .15s ease;
+  }
+
+  nav.toc a:hover{
+    color:var(--burgundy);
+    border-color:var(--burgundy);
+  }
+
+  nav.toc .num{
+    color:var(--rule);
+    margin-right:2px;
+  }
+
+  /* ---------- Hero / title block ---------- */
+
+  .hero{
+    max-width:980px;
+    margin:0 auto;
+    padding:72px 28px 56px;
+  }
+
+  .hero-eyebrow{
+    font-family:var(--font-mono);
+    font-size:0.72rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--sage);
+    margin-bottom:18px;
+  }
+
+  h1.hero-title{
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:clamp(2.4rem, 5vw, 3.6rem);
+    line-height:1.08;
+    margin:0 0 14px;
+    letter-spacing:-0.01em;
+  }
+
+  .hero-byline{
+    font-family:var(--font-body);
+    font-style:italic;
+    font-size:1.08rem;
+    color:var(--ink-soft);
+    margin:0 0 30px;
+  }
+
+  .abstract{
+    display:flex;
+    gap:24px;
+    align-items:flex-start;
+  }
+
+  .abstract-bar{
+    flex:0 0 3px;
+    width:3px;
+    background:var(--indigo);
+    align-self:stretch;
+    margin-top:4px;
+  }
+
+  .abstract p{
+    max-width:var(--measure);
+    margin:0 0 14px;
+    color:var(--ink);
+  }
+
+  .abstract-label{
+    font-family:var(--font-mono);
+    font-size:0.7rem;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    color:var(--ink-soft);
+    display:block;
+    margin-bottom:10px;
+  }
+
+  .hero-links{
+    margin-top:26px;
+    display:flex;
+    gap:18px;
+    flex-wrap:wrap;
+    font-family:var(--font-mono);
+    font-size:0.78rem;
+  }
+
+  .hero-links a{
+    text-decoration:none;
+    border-bottom:1px solid var(--ink);
+    padding-bottom:1px;
+    transition:color .15s ease, border-color .15s ease;
+  }
+
+  .hero-links a:hover{
+    color:var(--burgundy);
+    border-color:var(--burgundy);
+  }
+
+  .revision-note{
+    margin-top:34px;
+    font-family:var(--font-mono);
+    font-size:0.7rem;
+    color:var(--rule);
+    color:#9B968A;
+  }
+
+  /* ---------- Sections ---------- */
+
+  section.block{
+    max-width:980px;
+    margin:0 auto;
+    padding:52px 28px;
+    border-top:1px solid var(--rule);
+    opacity:0;
+    transform:translateY(14px);
+    transition:opacity .6s ease, transform .6s ease;
+  }
+
+  section.block.visible{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+    margin-bottom:28px;
+  }
+
+  .section-num{
+    font-family:var(--font-mono);
+    font-size:0.85rem;
+    color:var(--rule);
+    color:#B9B4A6;
+  }
+
+  h2.section-title{
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:1.5rem;
+    margin:0;
+    letter-spacing:-0.005em;
+  }
+
+  /* ---------- Research tags (JEL-style) ---------- */
+
+  .tag-grid{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+
+  .tag{
+    font-family:var(--font-mono);
+    font-size:0.76rem;
+    border:1px solid var(--rule);
+    padding:7px 12px;
+    border-radius:2px;
+    background:var(--paper-alt);
+  }
+
+  .tag b{
+    color:var(--indigo);
+    font-weight:500;
+    margin-right:6px;
+  }
+
+  .research-note{
+    margin-top:24px;
+    max-width:var(--measure);
+    color:var(--ink-soft);
+  }
+
+  /* ---------- Publications / working papers ---------- */
+
+  .pub-list{
+    list-style:none;
+    margin:0;
+    padding:0;
+  }
+
+  .pub{
+    padding:20px 0;
+    border-bottom:1px solid var(--rule);
+    display:grid;
+    grid-template-columns:1fr;
+    gap:6px;
+  }
+
+  .pub:first-child{padding-top:0;}
+  .pub:last-child{border-bottom:none;}
+
+  .pub-cite{
+    max-width:var(--measure);
+    line-height:1.6;
+  }
+
+  .pub-cite .authors{font-weight:600;}
+  .pub-cite .year{color:var(--ink-soft);}
+  .pub-cite .venue{font-style:italic; color:var(--ink-soft);}
+
+  .pub-meta{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+    align-items:center;
+    margin-top:4px;
+  }
+
+  .pub-status{
+    font-family:var(--font-mono);
+    font-size:0.68rem;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    color:var(--sage);
+    border:1px solid var(--sage);
+    padding:2px 7px;
+    border-radius:2px;
+  }
+
+  .pub-links{
+    display:flex;
+    gap:12px;
+    font-family:var(--font-mono);
+    font-size:0.72rem;
+  }
+
+  .pub-links a{
+    text-decoration:none;
+    color:var(--indigo);
+    border-bottom:1px solid transparent;
+  }
+
+  .pub-links a:hover{
+    border-color:var(--indigo);
+  }
+
+  /* ---------- Teaching ---------- */
+
+  .teach-list{
+    display:grid;
+    gap:16px;
+  }
+
+  .teach-item{
+    display:grid;
+    grid-template-columns:100px 1fr;
+    gap:16px;
+    align-items:baseline;
+  }
+
+  .teach-code{
+    font-family:var(--font-mono);
+    font-size:0.78rem;
+    color:var(--ink-soft);
+  }
+
+  .teach-title{
+    font-weight:600;
+  }
+
+  .teach-role{
+    color:var(--ink-soft);
+    font-size:0.92rem;
+  }
+
+  /* ---------- CV / Contact ---------- */
+
+  .cv-contact{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+  }
+
+  .cv-button{
+    display:inline-block;
+    font-family:var(--font-mono);
+    font-size:0.8rem;
+    text-decoration:none;
+    color:var(--paper);
+    background:var(--indigo);
+    padding:12px 20px;
+    border-radius:2px;
+    letter-spacing:0.02em;
+    transition:background .15s ease;
+  }
+
+  .cv-button:hover{background:var(--burgundy);}
+
+  .contact-list{
+    list-style:none;
+    margin:0;
+    padding:0;
+    font-family:var(--font-mono);
+    font-size:0.85rem;
+  }
+
+  .contact-list li{
+    margin-bottom:10px;
+  }
+
+  .contact-list a{
+    text-decoration:none;
+    border-bottom:1px solid var(--rule);
+  }
+
+  .contact-list a:hover{
+    border-color:var(--burgundy);
+    color:var(--burgundy);
+  }
+
+  /* ---------- Cite this page (signature element) ---------- */
+
+  .cite-box{
+    background:var(--indigo);
+    color:var(--paper);
+    padding:26px 28px;
+    border-radius:3px;
+    margin-top:36px;
+  }
+
+  .cite-box-label{
+    font-family:var(--font-mono);
+    font-size:0.7rem;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    color:#B9C4D8;
+    margin-bottom:12px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+  }
+
+  .cite-copy-btn{
+    font-family:var(--font-mono);
+    font-size:0.68rem;
+    background:transparent;
+    border:1px solid #4A5A78;
+    color:#D9DEE8;
+    padding:5px 10px;
+    border-radius:2px;
+    cursor:pointer;
+    transition:background .15s ease, color .15s ease;
+  }
+
+  .cite-copy-btn:hover{
+    background:#3A4A68;
+    color:var(--paper);
+  }
+
+  pre.cite-block{
+    font-family:var(--font-mono);
+    font-size:0.78rem;
+    line-height:1.7;
+    margin:0;
+    white-space:pre-wrap;
+    color:#E8E5DB;
+  }
+
+  /* ---------- Footer ---------- */
+
+  footer{
+    max-width:980px;
+    margin:0 auto;
+    padding:36px 28px 60px;
+    font-family:var(--font-mono);
+    font-size:0.7rem;
+    color:#9B968A;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+
+  /* ---------- Responsive ---------- */
+
+  @media (max-width:640px){
+    nav.toc{gap:14px;}
+    .cv-contact{grid-template-columns:1fr;}
+    .teach-item{grid-template-columns:1fr;}
+    .abstract{flex-direction:column;}
+    .abstract-bar{width:100%; height:3px; flex:none;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    section.block{opacity:1; transform:none; transition:none;}
+  }
+
+</style>
+</head>
+<body>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a href="#top" class="mast-name">Your Name</a>
+      <nav class="toc">
+        <a href="#research"><span class="num">01</span> Research</a>
+        <a href="#publications"><span class="num">02</span> Publications</a>
+        <a href="#working-papers"><span class="num">03</span> Working Papers</a>
+        <a href="#teaching"><span class="num">04</span> Teaching</a>
+        <a href="#cv"><span class="num">05</span> CV</a>
+        <a href="#contact"><span class="num">06</span> Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <div id="top"></div>
+
+  <div class="hero">
+    <div class="hero-eyebrow">PhD Candidate · Department of Economics · Your University</div>
+    <h1 class="hero-title">Your Name</h1>
+    <p class="hero-byline">I study how people make decisions under uncertainty, and what that means for policy.</p>
+
+    <div class="abstract">
+      <div class="abstract-bar"></div>
+      <div>
+        <span class="abstract-label">Abstract</span>
+        <p>I am a fifth-year PhD candidate working at the intersection of behavioral economics and public policy. My research uses field experiments and administrative data to study how individuals form beliefs about risk, and how those beliefs shape decisions around health, savings, and labor supply. My job market paper examines &#91;one-sentence description of your job market paper&#93;.</p>
+        <p>Before starting my PhD, I was a &#91;pre-doc / research assistant / etc.&#93; at &#91;institution&#93;. I hold an MA in Economics from &#91;university&#93; and a BA in &#91;field&#93; from &#91;university&#93;.</p>
+      </div>
+    </div>
+
+    <div class="hero-links">
+      <a href="#">Google Scholar</a>
+      <a href="#">SSRN</a>
+      <a href="#">CV (PDF)</a>
+      <a href="mailto:you@university.edu">you@university.edu</a>
+    </div>
+
+    <div class="revision-note">This page — last revised July 2026</div>
+  </div>
+
+  <section class="block" id="research">
+    <div class="section-head">
+      <span class="section-num">01</span>
+      <h2 class="section-title">Research Interests</h2>
+    </div>
+    <div class="tag-grid">
+      <span class="tag"><b>D91</b>Intertemporal Choice &amp; Behavioral Economics</span>
+      <span class="tag"><b>C93</b>Field Experiments</span>
+      <span class="tag"><b>I12</b>Health Behavior</span>
+      <span class="tag"><b>D83</b>Learning &amp; Belief Formation</span>
+      <span class="tag"><b>J24</b>Human Capital</span>
+    </div>
+    <p class="research-note">Tags follow JEL classification codes. Swap these for the fields and codes that actually describe your work — <a href="https://www.aeaweb.org/jel/guide/jel.php" style="color:var(--indigo)">the AEA's JEL guide</a> has the full list.</p>
+  </section>
+
+  <section class="block" id="publications">
+    <div class="section-head">
+      <span class="section-num">02</span>
+      <h2 class="section-title">Publications</h2>
+    </div>
+    <ul class="pub-list">
+      <li class="pub">
+        <div class="pub-cite">
+          <span class="authors">Your Name</span>, and Coauthor Name. <span class="year">(2025)</span>. "Title of Your Published Paper Goes Here." <span class="venue">Journal of Applied Economics</span>, 40(2), 215–248.
+        </div>
+        <div class="pub-meta">
+          <div class="pub-links">
+            <a href="#">PDF</a>
+            <a href="#">Replication data</a>
+            <a href="#">Slides</a>
+          </div>
+        </div>
+      </li>
+      <li class="pub">
+        <div class="pub-cite">
+          <span class="authors">Your Name</span>. <span class="year">(2023)</span>. "Title of an Earlier Paper." <span class="venue">Economics Letters</span>, 210, 110–119.
+        </div>
+        <div class="pub-meta">
+          <div class="pub-links">
+            <a href="#">PDF</a>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="block" id="working-papers">
+    <div class="section-head">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Working Papers</h2>
+    </div>
+    <ul class="pub-list">
+      <li class="pub">
+        <div class="pub-cite">
+          <span class="authors">Your Name</span>. "Job Market Paper Title Goes Here." <span class="venue">Working paper</span>.
+        </div>
+        <div class="pub-meta">
+          <span class="pub-status">Job market paper</span>
+          <div class="pub-links">
+            <a href="#">Draft (PDF)</a>
+            <a href="#">Abstract</a>
+          </div>
+        </div>
+      </li>
+      <li class="pub">
+        <div class="pub-cite">
+          <span class="authors">Your Name</span>, and Coauthor Name. "Second Working Paper Title." <span class="venue">Working paper</span>.
+        </div>
+        <div class="pub-meta">
+          <span class="pub-status">R&amp;R, Journal Name</span>
+          <div class="pub-links">
+            <a href="#">Draft (PDF)</a>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="block" id="teaching">
+    <div class="section-head">
+      <span class="section-num">04</span>
+      <h2 class="section-title">Teaching</h2>
+    </div>
+    <div class="teach-list">
+      <div class="teach-item">
+        <span class="teach-code">ECON 301</span>
+        <div>
+          <div class="teach-title">Intermediate Microeconomics</div>
+          <div class="teach-role">Teaching Assistant · Fall 2025, Fall 2024</div>
+        </div>
+      </div>
+      <div class="teach-item">
+        <span class="teach-code">ECON 550</span>
+        <div>
+          <div class="teach-title">Behavioral Economics (Graduate)</div>
+          <div class="teach-role">Teaching Assistant · Spring 2025</div>
+        </div>
+      </div>
+      <div class="teach-item">
+        <span class="teach-code">ECON 110</span>
+        <div>
+          <div class="teach-title">Principles of Economics</div>
+          <div class="teach-role">Instructor of Record · Summer 2024</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="cv">
+    <div class="section-head">
+      <span class="section-num">05</span>
+      <h2 class="section-title">CV</h2>
+    </div>
+    <div class="cv-contact">
+      <div>
+        <p style="max-width:var(--measure); color:var(--ink-soft); margin-top:0;">Full academic CV, including fellowships, conference presentations, and references, available as a PDF.</p>
+        <a href="cv.pdf" class="cv-button">Download CV (PDF) ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="contact">
+    <div class="section-head">
+      <span class="section-num">06</span>
+      <h2 class="section-title">Contact</h2>
+    </div>
+    <div class="cv-contact">
+      <ul class="contact-list">
+        <li>Email: <a href="mailto:you@university.edu">you@university.edu</a></li>
+        <li>Office: Room 000, Economics Building, Your University</li>
+        <li>Twitter / X: <a href="#">@yourhandle</a></li>
+        <li>LinkedIn: <a href="#">linkedin.com/in/yourname</a></li>
+      </ul>
+      <div>
+        <p style="margin-top:0; color:var(--ink-soft);">Happy to hear from prospective collaborators, discussants, or anyone working on related questions.</p>
+      </div>
+    </div>
+
+    <div class="cite-box">
+      <div class="cite-box-label">
+        <span>Cite this page</span>
+        <button class="cite-copy-btn" onclick="copyCitation()">Copy</button>
+      </div>
+      <pre class="cite-block" id="cite-text">@misc{yourname2026,
+  author = {Your Name},
+  title  = {Personal Website},
+  year   = {2026},
+  url    = {https://yourdomain.com},
+  note   = {Accessed July 2026}
+}</pre>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 Your Name</span>
+    <span>Built with HTML &amp; CSS — no framework required</span>
+  </footer>
+
+<script>
+  // Reveal sections on scroll
+  const blocks = document.querySelectorAll('section.block');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  blocks.forEach(b => io.observe(b));
+
+  // Copy citation
+  function copyCitation(){
+    const text = document.getElementById('cite-text').innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      const btn = document.querySelector('.cite-copy-btn');
+      const original = btn.textContent;
+      btn.textContent = 'Copied';
+      setTimeout(() => { btn.textContent = original; }, 1500);
+    });
+  }
+</script>
+
+</body>
+</html>
